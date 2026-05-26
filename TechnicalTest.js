@@ -12,17 +12,18 @@ const sentences = [
 ];
 
 function result(sentences) {
-    // we can count for the spaces first
-    let sum = 0, temp = 0; // temp is for counting the spaces for each sentence, sum is for the max of spaces from all sentences
-    for(let s of sentences){ // loop for all elements in sentences
-        let newS = s.trim(); // in this data there is no spaces in the end or the start of the sentences. but for the best practice use trim
-        for(let i = 0; i < s.length; i++){ // loop for all char in string
-            if(s[i] == " ") temp++; // count spaces
+    // The approach is to iterate each char on each sentence
+    // If the char is space so the number of words will increment by one
+    let sum = 0, temp = 0; // sum is the maximum number of words, temp is the number of words for each sentences that will be resetted for each sentence
+    for(let s of sentences){ // iterate element of sentences
+        let newS = s.trim(); // in case there is spaces in the start or the end of each sentence
+        for(let i = 0; i < newS.length; i++){ // iterate char for each sentence
+            if(newS[i] == " ") temp++; // if the character is space, temp++
         }
-        if(sum < temp) sum = temp; // sum = temp if temp is greater than sum
-        temp = 0; // reset temp for counting spaces for next sentence
+        if(sum < temp) sum = temp; // if value sum is lower than temp, sum = temp
+        temp = 0; // reset temp 
     }
-    return sum+1; // +1 because there will be 1 word more than the spaces
+    return sum + 1; // there will be 1 word more in last sentence
 }
 
 console.log(result(sentences));
